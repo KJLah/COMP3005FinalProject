@@ -22,7 +22,7 @@
 
 ---
 
-### Person 1 – [Name]: Member Functions
+### Person 1 – Khadija: Member Functions
 
 **Tables**
 - `Member` (member_id, first_name, last_name, email UNIQUE, date_of_birth, gender, phone)
@@ -75,7 +75,7 @@
 
 ---
 
-### Person 3 – [Name]: Administrative Functions
+### Person 3 – [name]: Administrative Functions
 
 **Tables**
 - `Room` (room_id, name, capacity)
