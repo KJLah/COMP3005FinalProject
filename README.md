@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Person 1 – [Name] | Member side | Registration, Profile Management, Health History, Dashboard | View (`member_dashboard`) | Main menu / app entry, DB connection, README |
 | Person 2 – [Name] | Scheduling | Set Availability, Schedule View, PT Session Scheduling, Group Class Registration | Trigger (prevent overlapping availability) | ERD.pdf (ER diagram, mapping, normalization) |
-| Shahd Elsaman | Admin side | Room Booking, Class Management, Equipment Maintenance, Billing & Payment | Index on `PTSession(trainer_id, start_time)` | Demo video (recording, editing, upload) |
+| Person 3 - Shahd Elsaman | Admin side | Room Booking, Class Management, Equipment Maintenance, Billing & Payment | Index on `PTSession(trainer_id, start_time)` | Demo video (recording, editing, upload) |
 
 ---
 
