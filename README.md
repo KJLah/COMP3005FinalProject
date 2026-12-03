@@ -75,7 +75,7 @@
 
 ---
 
-### Person 3 – [name]: Administrative Functions
+### Person 3 – [Shahd Elsaman]: Administrative Functions
 
 **Tables**
 - `Room` (room_id, name, capacity)
