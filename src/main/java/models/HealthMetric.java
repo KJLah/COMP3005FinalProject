@@ -35,4 +35,15 @@ public class HealthMetric{
 
     protected HealthMetric() { }
 
+    public HealthMetric(Member member, LocalDateTime recordedAt,
+                        Double weight, Double height, Integer heartRate, Double bodyFat){
+
+        this.id = new HealthMetric(member.getMemberId(), recordedAt);
+        this.member = member;
+        this.weight = weight;
+        this.height = height;
+        this.heartRate = heartRate;
+        this.bodyFat = bodyFat;
+    }
+
 }
