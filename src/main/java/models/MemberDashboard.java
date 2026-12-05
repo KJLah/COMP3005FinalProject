@@ -39,5 +39,20 @@ public class MemberDashboard{
 
     protected MemberDashboard(){ }
 
+    public Integer getMemberId() { return memberId; }
+    public String getFullName() { return fullName; }
 
+    public LocalDateTime getLastMetricAct { return lastMetricAct; }
+    public Double getLatestWeight() { return latestWeight; }
+    public Double getLatestHeight() { return latestHeight; }
+    public Integer getLatestHeartRate () { return latestHeartRate; }
+    public Double getLatestHeartRate() { return latestBodyFat; }
+
+    public Long getActiveGoals() { return activeGoals; }
+
+    public Long getPastClassCount() { return pastClassCount; }
+    public Long getUpcomingClasses() { return upcomingClasses; }
+    public Long getGetUpcomingSessions() { return upcomingSessions; }
+
+    public LocalDateTime getNextSessionAt() { return nextSessionAt; }
 }
