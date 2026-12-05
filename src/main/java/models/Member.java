@@ -28,11 +28,33 @@ public class Member {
     @Column(name = "email", nullable = false, unique = true, length = 100)
     private String email;
 
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
+
+    @Column(name = "gender", length = 20)
+    private String gender;
+
+    @Column(name = "phone", length = 20)
+    private String phone;
+
+    // 1:N Member -> FitnessGoal (lazy: only loaded when we ask for them)
+    @OneToMany(mappedBy = "member", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<FitnessGoal> goals = new ArrayList<>();
+
+    // 1:N Member -> HealthMetric (identifying relationship: HealthMetric is a weak entity)
+    @OneToMany(mappedBy = "member", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OrderBy("id.recordedAt DESC")
+    private List<HealthMetric> metrics = new ArrayList<>();
+
     public Member() {}
-    public Member(String firstName, String lastName, String email) {
+
+    public Member(String firstName, String lastName, String email, LocalDate dateOfBirth, String gender, String phone) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
+        this.dateOfBirth = dateOfBirth;
+        this.gender = gender;
+        this.phone = phone;
     }
 
     public int getMemberId(){
