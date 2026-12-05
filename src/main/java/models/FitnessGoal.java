@@ -45,4 +45,23 @@ public class FitnessGoal {
         this.targetDate = targetDate;
     }
 
+    public Integer getGoalId() { return goalId; }
+    public Member getMember() { return member; }
+    public String getGoalType() { return goalType; }
+
+    public void setGoalType(String goalType) { this.goalType = goalType; }
+
+    public Double getTargetValue() { return targetValue; }
+
+    public void setTargetValue(Double targetValue) { this.targetValue = targetValue; }
+
+    public LocalDate getTarget(Double targetValue) { return targetValue; }
+
+    public void setTargetDate(LocalDate targetDate) { this.targetDate = targetDate; }
+
+    public String getStatus() { return status; }
+
+    public void setStatus(String status) { this.status = status; }
+
+
 }
