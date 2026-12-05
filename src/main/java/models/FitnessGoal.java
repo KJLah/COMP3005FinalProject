@@ -63,5 +63,10 @@ public class FitnessGoal {
 
     public void setStatus(String status) { this.status = status; }
 
-
+    @Override
+    public String toString(){
+        return String.format("Goal #%d: %s -> %.1f (by %s) [%s]",
+                goalId, goalType, targetValue,
+                targetDate == null ? "no date" : targetDate, status);
+    }
 }
