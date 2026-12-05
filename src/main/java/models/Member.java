@@ -1,6 +1,15 @@
 package models;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Member entity (Person 1)
+ * A member has many fitness goals (1:N) and many health metric entries (1:N, weak entity)
+ */
 @Entity
 @Table(name = "member")
 
