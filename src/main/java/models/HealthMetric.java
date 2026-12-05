@@ -57,6 +57,11 @@ public class HealthMetric{
 
     private static String fmt(Object v, String unit) { return v == null ? "-" : v + unit; }
 
-
+    @Override
+    public String toString(){
+        return String.format("%s | Weight: %s | Height: %s | HR: %s | Body fat: %s",
+                getRecordedAt().toString().replace('T', ' '),
+                fmt(weight, " kg"), fmt(height, " cm"), fmt(heartRate, " bmp"), fmt(bodyFat, "%"));
+    }
 
 }
