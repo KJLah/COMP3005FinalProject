@@ -46,4 +46,17 @@ public class HealthMetric{
         this.bodyFat = bodyFat;
     }
 
+    public HealthMetric getId() { return id; }
+    public LocalDate getRecordedAt() { return id.getRecordedAt(); }
+    public Member getMember() { return member; }
+    public Double getWeight() { return weight; }
+    public Double getHeight() { return height; }
+
+    public Integer getHeartRate() { return heartRate; }
+    public Double getBodyFat() { return bodyFat; }
+
+    private static String fmt(Object v, String unit) { return v == null ? "-" : v + unit; }
+
+
+
 }
