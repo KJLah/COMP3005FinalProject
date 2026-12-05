@@ -20,4 +20,19 @@ import java.time.LocalDateTime;
 public class HealthMetric{
 
     @EmbeddedId
+    private HealthMetric id;
+
+    // Identifying relationship: the FK is also part of the primary key
+    @MapsId("memberId")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "member_id", nullable = false)
+    private Member member;
+
+    @Column(name = "weight")     private Double weight;     // kg
+    @Column(name = "height")     private Double height;     // cm
+    @Column(name = "heart_rate") private Integer heartRate; // bpm
+    @Column(name = "body_fat")   private Double bodyFat;    // %
+
+    protected HealthMetric() { }
+
 }
