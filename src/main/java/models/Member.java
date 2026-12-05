@@ -58,19 +58,62 @@ public class Member {
     }
 
     public int getMemberId(){
+
         return memberId;
     }
-
     public String getFirstName(){
+
         return firstName;
     }
+
+    public void setFirstName(String firstName){
+        this.firstName = firstName; }
 
     public String getLastName(){
         return lastName;
     }
+    public void setLastName(String lastName){
+        this.lastName = lastName; }
 
     public String getEmail(){
         return email;
+    }
+
+    public String setEmail(){
+        this.email = email;
+    }
+
+    public LocalDate getDateOfBirth(){ return dateOfBirth; }
+
+    public void setDateOfBirth(LocalDate dateOfBirth){
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getGender(String gender) { this.gender = gender; }
+
+    public void setGender(String gender) { this.gender = gender; }
+
+    public String getPhone() { return phone; }
+
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public List<FitnessGoal> getGoals() {
+        return goals;
+    }
+
+    public List<HealthMetric> getMetrics() {
+        return metrics;
+    }
+
+    public String getFullName() { return firstName + " " + lastName; }
+
+    @Override
+    public String toString(){
+        return String.format("#%d %s %s <%s> | DOB: %s | Gender: %s | Phone: %s",
+                memberId, firstName, lastName, email,
+                dateOfBirth == null ? "-": dateOfBirth,
+                gender == null ? "-": gender,
+                phone == null ? "-" : phone);
     }
 }
 
