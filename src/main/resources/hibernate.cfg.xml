@@ -7,7 +7,7 @@
         <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
         <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/health_club_db</property>
         <property name="hibernate.connection.username">postgres</property>
-        <property name="hibernate.connection.password"></property>
+        <property name="hibernate.connection.password">yourpassword</property>
 
         <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
         <property name="hibernate.hbm2ddl.auto">update</property>
@@ -24,5 +24,8 @@
         <mapping class="models.Invoice"/>
         <mapping class="models.InvoiceLineItem"/>
         <mapping class="models.Payment"/>
+        <mapping class="models.FitnessGoal"/>
+        <mapping class="models.HealthMetric"/>
+        <mapping class="models.MemberDashboard"/>
     </session-factory>
 </hibernate-configuration>
