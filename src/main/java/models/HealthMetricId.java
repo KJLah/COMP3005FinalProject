@@ -1,4 +1,4 @@
-package com.fitnessclub.models;
+package models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
@@ -12,7 +12,7 @@ import java.util.Objects;
  * (member_id -> owner's key, recorded_at -> partial key)
  */
 @Embeddable
-public class HealthMetricId implements Seializable {
+public class HealthMetricId implements Serializable {
 
     @Column(name = "member_id")
     private Integer memberId;
@@ -37,7 +37,7 @@ public class HealthMetricId implements Seializable {
         if (!(o instanceof HealthMetricId)) return false;
         HealthMetricId that = (HealthMetricId) o;
 
-        return Objects.equals(membeId, that.memberId) && Objects.equals(recordedAt, that.recordedAt);
+        return Objects.equals(memberId, that.memberId) && Objects.equals(recordedAt, that.recordedAt);
     }
 
     @Override

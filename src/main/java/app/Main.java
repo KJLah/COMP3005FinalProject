@@ -12,9 +12,10 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         HibernateUtil.getSessionFactory();
-        HibernateUtil.applyAdvancedSqlFeatures();
         DataSeeder.seedAdminData();
+        DataSeeder.seedMemberData();
         SchedulingSeeder.seedSchedulingData();
+        HibernateUtil.applyAdvancedSqlFeatures();
 
         Scanner scanner = new Scanner(System.in);
 
@@ -32,14 +33,8 @@ public class Main {
             String choice = scanner.hasNextLine() ? scanner.nextLine().trim() : "0";
             switch (choice) {
                 case "1":
-                    System.out.print("Enter your Member ID: ");
-                    try {
-                        int memberId = Integer.parseInt(scanner.nextLine().trim());
-                        MemberSchedulingMenu.show(scanner, memberId);
-                    } catch (NumberFormatException e) {
-                        System.out.println("Invalid ID.");
-                    }
-                    break;
+                    MemberMenu.show(scanner);  // register / log in, then dashboard, profile, goals, metric, booking
+                break;
                 case "2":
                     TrainerMenu.show(scanner);
                     break;

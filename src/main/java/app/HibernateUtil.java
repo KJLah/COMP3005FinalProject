@@ -36,6 +36,7 @@ public class HibernateUtil {
             System.out.println("Composite index verified on PTSession(trainer_id, start_time)");
         }
         applyAvailabilityOverlapTrigger(); // runs right after the index, every time the app starts
+        createMemberDashboardView();
     }
 
     /**
