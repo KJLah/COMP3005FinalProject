@@ -27,5 +27,7 @@
         <mapping class="models.FitnessGoal"/>
         <mapping class="models.HealthMetric"/>
         <mapping class="models.MemberDashboard"/>
+        <mapping class="models.TrainerAvailability"/>
+        <mapping class="models.ClassRegistration"/>
     </session-factory>
 </hibernate-configuration>
