@@ -1,4 +1,4 @@
-package com.fitnessclub;
+package app;
 
 import app.AdminMenu;
 import app.DataSeeder;
