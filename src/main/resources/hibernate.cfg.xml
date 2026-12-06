@@ -24,6 +24,9 @@
         <mapping class="models.Invoice"/>
         <mapping class="models.InvoiceLineItem"/>
         <mapping class="models.Payment"/>
+        <mapping class="models.FitnessGoal"/>
+        <mapping class="models.HealthMetric"/>
+        <mapping class="models.MemberDashboard"/>
         <mapping class="models.TrainerAvailability"/>
         <mapping class="models.ClassRegistration"/>
     </session-factory>
