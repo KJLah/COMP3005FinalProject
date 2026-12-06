@@ -42,7 +42,7 @@ public class MemberDashboard{
     public Integer getMemberId() { return memberId; }
     public String getFullName() { return fullName; }
 
-    public LocalDateTime getLastMetricAt { return lastMetricAt; }
+    public LocalDateTime getLastMetricAt() { return lastMetricAt; }
     public Double getLatestWeight() { return latestWeight; }
     public Double getLatestHeight() { return latestHeight; }
     public Integer getLatestHeartRate () { return latestHeartRate; }

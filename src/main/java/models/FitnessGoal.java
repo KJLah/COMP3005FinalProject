@@ -34,7 +34,7 @@ public class FitnessGoal {
     private Double targetValue;
 
     @Column(name = "target_date")
-    private String status = ACTIVE;
+    private LocalDate targetDate;
 
     @Column(name = "status", nullable = false, length = 20)
     private String status = ACTIVE;

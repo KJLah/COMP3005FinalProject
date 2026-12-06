@@ -1,4 +1,4 @@
-package com.fitnessclub.models;
+package models;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.Check;
