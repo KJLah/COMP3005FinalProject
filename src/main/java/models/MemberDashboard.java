@@ -19,7 +19,10 @@ import java.time.LocalDateTime;
 @Entity
 @Immutable
 @Subselect("SELECT * FROM member_dashboard")
-@Synchronize({"Member", "HealthMetric", "FitnessGoal"})
+// Tables the member_dashboard view reads from. Before querying the view, Hibernate
+// flushes pending changes to these tables, so the dashboard never shows stale data
+// (e.g. a PT session booked or a class registration made earlier in the same session).
+@Synchronize({"Member", "HealthMetric", "FitnessGoal", "PTSession", "ClassRegistration", "GroupClass"})
 
 public class MemberDashboard{
 
