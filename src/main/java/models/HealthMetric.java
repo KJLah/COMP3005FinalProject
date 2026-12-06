@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
 public class HealthMetric{
 
     @EmbeddedId
-    private HealthMetric id;
+    private HealthMetricId id;
 
     // Identifying relationship: the FK is also part of the primary key
     @MapsId("memberId")
@@ -38,7 +38,7 @@ public class HealthMetric{
     public HealthMetric(Member member, LocalDateTime recordedAt,
                         Double weight, Double height, Integer heartRate, Double bodyFat){
 
-        this.id = new HealthMetric(member.getMemberId(), recordedAt);
+        this.id = new HealthMetricId(member.getMemberId(), recordedAt);
         this.member = member;
         this.weight = weight;
         this.height = height;
@@ -46,8 +46,8 @@ public class HealthMetric{
         this.bodyFat = bodyFat;
     }
 
-    public HealthMetric getId() { return id; }
-    public LocalDate getRecordedAt() { return id.getRecordedAt(); }
+    public HealthMetricId getId() { return id; }
+    public LocalDateTime getRecordedAt() { return id.getRecordedAt(); }
     public Member getMember() { return member; }
     public Double getWeight() { return weight; }
     public Double getHeight() { return height; }
@@ -61,7 +61,7 @@ public class HealthMetric{
     public String toString(){
         return String.format("%s | Weight: %s | Height: %s | HR: %s | Body fat: %s",
                 getRecordedAt().toString().replace('T', ' '),
-                fmt(weight, " kg"), fmt(height, " cm"), fmt(heartRate, " bmp"), fmt(bodyFat, "%"));
+                fmt(weight, " kg"), fmt(height, " cm"), fmt(heartRate, " bpm"), fmt(bodyFat, "%"));
     }
 
 }

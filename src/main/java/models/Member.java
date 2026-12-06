@@ -17,7 +17,7 @@ public class Member {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "member_id")
-    private int memberId;
+    private Integer memberId;
 
     @Column(name = "first_name", nullable = false, length = 50)
     private String firstName;
@@ -48,6 +48,10 @@ public class Member {
 
     public Member() {}
 
+    public Member(String firstName, String lastName, String email) {
+        this(firstName, lastName, email, null, null, null);
+    }
+
     public Member(String firstName, String lastName, String email, LocalDate dateOfBirth, String gender, String phone) {
         this.firstName = firstName;
         this.lastName = lastName;
@@ -57,39 +61,29 @@ public class Member {
         this.phone = phone;
     }
 
-    public int getMemberId(){
-
-        return memberId;
+    public Integer getMemberId(){return memberId;
     }
-    public String getFirstName(){
-
-        return firstName;
+    public String getFirstName(){ return firstName;
     }
 
-    public void setFirstName(String firstName){
-        this.firstName = firstName; }
+    public void setFirstName(String firstName){ this.firstName = firstName; }
 
-    public String getLastName(){
-        return lastName;
-    }
-    public void setLastName(String lastName){
-        this.lastName = lastName; }
+    public String getLastName(){ return lastName; }
+    public void setLastName(String lastName){ this.lastName = lastName; }
 
     public String getEmail(){
         return email;
     }
 
-    public String setEmail(){
+    public String setEmail(String email){
         this.email = email;
     }
 
     public LocalDate getDateOfBirth(){ return dateOfBirth; }
 
-    public void setDateOfBirth(LocalDate dateOfBirth){
-        this.dateOfBirth = dateOfBirth;
-    }
+    public void setDateOfBirth(LocalDate dateOfBirth){ this.dateOfBirth = dateOfBirth;}
 
-    public String getGender(String gender) { this.gender = gender; }
+    public String getGender() { return gender; }
 
     public void setGender(String gender) { this.gender = gender; }
 
@@ -97,13 +91,9 @@ public class Member {
 
     public void setPhone(String phone) { this.phone = phone; }
 
-    public List<FitnessGoal> getGoals() {
-        return goals;
-    }
+    public List<FitnessGoal> getGoals() { return goals;}
 
-    public List<HealthMetric> getMetrics() {
-        return metrics;
-    }
+    public List<HealthMetric> getMetrics() { return metrics; }
 
     public String getFullName() { return firstName + " " + lastName; }
 

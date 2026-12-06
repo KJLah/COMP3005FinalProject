@@ -1,4 +1,4 @@
-package com.fitnessclub.models;
+package models;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.Check;
@@ -36,6 +36,9 @@ public class FitnessGoal {
     @Column(name = "target_date")
     private String status = ACTIVE;
 
+    @Column(name = "status", nullable = false, length = 20)
+    private String status = ACTIVE;
+
     protected FitnessGoal() { }
 
     public FitnessGoal(Member member, String goalType, Double targetValue, LocalDate targetDate){
@@ -55,7 +58,7 @@ public class FitnessGoal {
 
     public void setTargetValue(Double targetValue) { this.targetValue = targetValue; }
 
-    public LocalDate getTarget(Double targetValue) { return targetValue; }
+    public LocalDate getTargetDate() { return targetDate; }
 
     public void setTargetDate(LocalDate targetDate) { this.targetDate = targetDate; }
 

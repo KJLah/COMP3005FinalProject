@@ -1,4 +1,4 @@
-package com.fitnessclub.models;
+package models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -26,7 +26,7 @@ public class MemberDashboard{
     @Id
     @Column(name = "member_id")         private Integer memberId;
     @Column(name = "full_name")         private String fullName;
-    @Column(name = "last_metric_at")    private LocalDateTime lastMetricAct;
+    @Column(name = "last_metric_at")    private LocalDateTime lastMetricAt;
     @Column(name = "latest_weight")     private Double latestWeight;
     @Column(name = "latest_height")     private Double latestHeight;
     @Column(name = "latest_heart_rate") private Integer latestHeartRate;
@@ -34,7 +34,7 @@ public class MemberDashboard{
     @Column(name = "active_goals")      private Long activeGoals;
     @Column(name = "past_class_count")  private Long pastClassCount;
     @Column(name = "upcoming_classes")  private Long upcomingClasses;
-    @Column(name = "upciming_sessions") private Long getUpcomingSessions;
+    @Column(name = "upcoming_sessions") private Long upcomingSessions;
     @Column(name = "next_session_at")   private LocalDateTime nextSessionAt;
 
     protected MemberDashboard(){ }
@@ -42,17 +42,17 @@ public class MemberDashboard{
     public Integer getMemberId() { return memberId; }
     public String getFullName() { return fullName; }
 
-    public LocalDateTime getLastMetricAct { return lastMetricAct; }
+    public LocalDateTime getLastMetricAt { return lastMetricAt; }
     public Double getLatestWeight() { return latestWeight; }
     public Double getLatestHeight() { return latestHeight; }
     public Integer getLatestHeartRate () { return latestHeartRate; }
-    public Double getLatestHeartRate() { return latestBodyFat; }
+    public Double getLatestBodyFat() { return latestBodyFat; }
 
     public Long getActiveGoals() { return activeGoals; }
 
     public Long getPastClassCount() { return pastClassCount; }
     public Long getUpcomingClasses() { return upcomingClasses; }
-    public Long getGetUpcomingSessions() { return upcomingSessions; }
+    public Long getUpcomingSessions() { return upcomingSessions; }
 
     public LocalDateTime getNextSessionAt() { return nextSessionAt; }
 }
