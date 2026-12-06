@@ -1,6 +1,7 @@
 package models;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Check;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -9,6 +10,8 @@ import java.util.List;
 
 @Entity
 @Table(name = "invoice")
+// CHECK constraint in the table: an invoice total can never be negative
+@Check(constraints = "total >= 0")
 
 public class Invoice {
     @Id

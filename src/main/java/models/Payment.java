@@ -1,10 +1,13 @@
 package models;
 import jakarta.persistence.*;
+import org.hibernate.annotations.Check;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "payment")
+// CHECK constraint in the table: a payment must be a positive amount
+@Check(constraints = "amount > 0")
 public class Payment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

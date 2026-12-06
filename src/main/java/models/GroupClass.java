@@ -1,11 +1,14 @@
 package models;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Check;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "groupclass")
+// CHECK constraints in the table: positive capacity, and the class must end after it starts
+@Check(constraints = "capacity > 0 AND end_time > start_time")
 public class GroupClass {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

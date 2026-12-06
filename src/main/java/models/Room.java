@@ -1,9 +1,12 @@
 package models;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Check;
 
 @Entity
 @Table(name = "room")
+// CHECK constraint in the table: a room must hold at least one person
+@Check(constraints = "capacity > 0")
 
 public class Room {
     @Id

@@ -1,6 +1,8 @@
 package models;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.Check;
 import java.time.LocalDateTime;
 
@@ -26,6 +28,8 @@ public class HealthMetric{
     @MapsId("memberId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "member_id", nullable = false)
+    // ON DELETE CASCADE on the foreign key: deleting a member also deletes their health metrics (weak entity)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Member member;
 
     @Column(name = "weight")     private Double weight;     // kg

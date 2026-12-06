@@ -1,11 +1,16 @@
 package models;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.Check;
 
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "invoicelineitem")
+// CHECK constraint in the table: a line item amount can never be negative
+@Check(constraints = "amount >= 0")
 public class InvoiceLineItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -14,6 +19,8 @@ public class InvoiceLineItem {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "invoice_id", nullable = false)
+    // ON DELETE CASCADE on the foreign key: deleting an invoice also deletes its line items
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Invoice invoice;
 
     @Column(name = "description", nullable = false, length = 225)
