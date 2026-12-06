@@ -89,8 +89,8 @@ public class DataSeeder {
 
     public static void seedMemberData() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            Long roomCount = session.createQuery("SELECT COUNT(r) FROM FitnessGoal g", Long.class).getSingleResult();
-            if (roomCount > 0) {
+            Long goalCount = session.createQuery("SELECT COUNT(g) FROM FitnessGoal g", Long.class).getSingleResult();
+            if (goalCount > 0) {
                 return;
             }
             Transaction transaction = session.beginTransaction();
@@ -133,7 +133,7 @@ public class DataSeeder {
 
 
             transaction.commit();
-            System.out.println("Admin Sample data seed successfully using Hibernate");
+            System.out.println("Member sample data seed successfully using Hibernate");
         }
     }
 

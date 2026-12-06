@@ -24,7 +24,7 @@ public class Main {
         boolean running = true;
         while (running) {
             System.out.println("\n================ HEALTH & FITNESS CLUB ================");
-            System.out.println("1. Member (scheduling)");
+            System.out.println("1. Member");
             System.out.println("2. Trainer");
             System.out.println("3. Admin");
             System.out.println("0. Exit");
