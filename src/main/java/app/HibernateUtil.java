@@ -102,7 +102,7 @@ public class HibernateUtil {
     }
 
     private static String loadSql(String path){
-        try(java.io.InputStream in = HibernateUtil.class.getClassLoaded().getResourceAsStream(path)){
+        try(java.io.InputStream in = HibernateUtil.class.getClassLoader().getResourceAsStream(path)){
             if(in == null) throw new IllegalStateException("Missing file: " + path);
 
             return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
