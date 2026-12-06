@@ -36,6 +36,7 @@ public class HibernateUtil {
             System.out.println("Composite index verified on PTSession(trainer_id, start_time)");
         }
         applyAvailabilityOverlapTrigger(); // runs right after the index, every time the app starts
+        createMemberDashboardView();
     }
 
     /**
@@ -84,4 +85,30 @@ public class HibernateUtil {
     public static void shutdown(){
         getSessionFactory().close();
     }
+    // person 1 - VIEW member_dashboard (SQL kept in resources/sql/member_dashboard_view.sql)
+    private static void createMemberDashboardView(){
+        try(Session session = sessionFactory.openSession()){
+            Transaction transaction = session.beginTransaction();
+
+            try {
+                session.createNativeMutationQuery(loadSql("sql/member_dashboard_view.sql")).executeUpdate();
+                transaction.commit();
+                System.out.println("View member_dashboard created");
+            } catch (Exception e) {
+                transaction.rollback();
+                System.out.println("Could not create view member_dashboard: " + e.getMessage());
+            }
+        }
+    }
+
+    private static String loadSql(String path){
+        try(java.io.InputStream in = HibernateUtil.class.getClassLoader().getResourceAsStream(path)){
+            if(in == null) throw new IllegalStateException("Missing file: " + path);
+
+            return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (java.io.IOException e){
+            throw new IllegalStateException("Cannot read " + path, e);
+        }
+    }
 }
+

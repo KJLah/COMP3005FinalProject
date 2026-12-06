@@ -1,4 +1,4 @@
-package com.fitnessclub;
+package app;
 
 import app.AdminMenu;
 import app.DataSeeder;
@@ -12,9 +12,10 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         HibernateUtil.getSessionFactory();
-        HibernateUtil.applyAdvancedSqlFeatures();
         DataSeeder.seedAdminData();
+        DataSeeder.seedMemberData();
         SchedulingSeeder.seedSchedulingData();
+        HibernateUtil.applyAdvancedSqlFeatures();
 
         Scanner scanner = new Scanner(System.in);
 
@@ -23,7 +24,7 @@ public class Main {
         boolean running = true;
         while (running) {
             System.out.println("\n================ HEALTH & FITNESS CLUB ================");
-            System.out.println("1. Member (scheduling)");
+            System.out.println("1. Member");
             System.out.println("2. Trainer");
             System.out.println("3. Admin");
             System.out.println("0. Exit");
@@ -32,14 +33,8 @@ public class Main {
             String choice = scanner.hasNextLine() ? scanner.nextLine().trim() : "0";
             switch (choice) {
                 case "1":
-                    System.out.print("Enter your Member ID: ");
-                    try {
-                        int memberId = Integer.parseInt(scanner.nextLine().trim());
-                        MemberSchedulingMenu.show(scanner, memberId);
-                    } catch (NumberFormatException e) {
-                        System.out.println("Invalid ID.");
-                    }
-                    break;
+                    MemberMenu.show(scanner);  // register / log in, then dashboard, profile, goals, metric, booking
+                break;
                 case "2":
                     TrainerMenu.show(scanner);
                     break;
