@@ -17,7 +17,7 @@ public class Equipment {
     private String name;
 
     @Column(name = "status", nullable = false, length = 20)
-    private String status = "operational";
+    private String status = "Operational";
 
     public Equipment(){}
     public Equipment(Room room, String name, String status){
