@@ -163,7 +163,7 @@ public class AdminService {
                 return;
             }
 
-            if (!canAssignTrainer(session, trainer, start, end, -1)){
+            if (!canAssignTrainer(session, trainer, start, end, classId)){
                 transaction.rollback();
                 System.out.println("FAILURE: Trainer is unavailable or already book");
                 return;
