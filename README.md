@@ -42,7 +42,7 @@
 
 ---
 
-### Person 1 – Khadija: Member Functions
+### Person 1 – Khadija Lahlou: Member Functions
 
 **Tables**
 - `Member` (member_id, first_name, last_name, email UNIQUE, date_of_birth, gender, phone)
@@ -95,7 +95,7 @@
 
 ---
 
-### Person 3 – [Shahd Elsaman]: Administrative Functions
+### Person 3 – Shahd Elsaman: Administrative Functions
 
 **Tables**
 - `Room` (room_id, name, capacity)
