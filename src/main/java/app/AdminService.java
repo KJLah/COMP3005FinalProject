@@ -41,6 +41,35 @@ public class AdminService {
         return ptConflicts == 0;
     }
 
+    // can assign trainer
+    private boolean canAssignTrainer(Session session, Trainer trainer, LocalDateTime start, LocalDateTime end, int excludedClassId){
+        if (trainer.getAvailability().stream().noneMatch(window -> window.covers(start, end))){
+            return false;
+        }
+
+        long classes = session.createQuery(
+                "SELECT COUNT(gc) FROM GroupClass gc "
+                                + "WHERE gc.trainer = :trainer AND gc.classId <> :excluded "
+                                + "AND gc.startTime < :end AND gc.endTime > :start", Long.class)
+                .setParameter("trainer", trainer)
+                .setParameter("excluded", excludedClassId)
+                .setParameter("start", start)
+                .setParameter("end", end)
+                .getSingleResult();
+
+        long sessions = session.createQuery(
+                        "SELECT COUNT(pt) FROM PTSession pt "
+                                + "WHERE pt.trainer = :trainer AND pt.status <> 'Cancelled' "
+                                + "AND pt.startTime < :end AND pt.endTime > :start", Long.class)
+                .setParameter("trainer", trainer)
+                .setParameter("start", start)
+                .setParameter("end", end)
+                .getSingleResult();
+
+        return classes == 0 && sessions == 0;
+
+    }
+
     //assigns or reassign a room to a class, preventing double-booking
     public void assignRoomToClass(int classId, int roomId) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
