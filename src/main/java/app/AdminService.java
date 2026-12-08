@@ -163,6 +163,24 @@ public class AdminService {
                 return;
             }
 
+            if (!canAssignTrainer(session, trainer, start, end, -1)){
+                transaction.rollback();
+                System.out.println("FAILURE: Trainer is unavailable or already book");
+                return;
+            }
+
+            long registered = session.createQuery(
+                    "SELECT COUNT (cr) FROM ClassRegistration cr WHERE cr.groupClass = :groupClass",
+                    Long.class)
+                    .setParameter("groupClass", groupClass)
+                    .getSingleResult();
+
+            if (capacity < registered){
+                transaction.rollback();
+                System.out.println("FAILURE: This class already has " + registered + " registrations");
+                return;
+            }
+
             groupClass.setTrainer(trainer);
             groupClass.setRoom(room);
             groupClass.setStartTime(start);
