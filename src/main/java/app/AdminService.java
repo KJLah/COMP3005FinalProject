@@ -124,6 +124,12 @@ public class AdminService {
                 return;
             }
 
+            if (!canAssignTrainer(session, trainer, start, end, -1)){
+                transaction.rollback();
+                System.out.println("FAILURE: Trainer is unavailable or already book");
+                return;
+            }
+
             GroupClass newClass = new GroupClass(name, trainer, room, start, end, capacity);
             session.persist(newClass);
             transaction.commit();
